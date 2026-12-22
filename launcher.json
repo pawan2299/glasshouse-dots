@@ -1,6 +1,6 @@
 {
   "manifest": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "pawan2299",
   "license": "MIT",
   "accent": "#5ac8fa",
@@ -9,19 +9,29 @@
     "en": "Aura"
   },
   "description": {
-    "en": "Ultra-lightweight OLED home screen for LG webOS TVs: crisp straight app row, ambient app-coloured glow, favourite IPTV cameras directly below, and inputs tucked underneath."
+    "en": "Ultra-lightweight OLED home screen for LG webOS TVs with a single-active effect switcher (Off, Aura, Dots, Ink, Capsule), crisp TV app icons, favourite IPTV cameras directly below apps, and inputs tucked underneath."
   },
   "settings": [
     {
-      "key": "auraStyle",
+      "key": "effectMode",
       "type": "select",
-      "label": { "en": "Background style" },
-      "help": { "en": "Aura casts a soft ambient glow in the focused app's colour. Clean stays pure black." },
+      "label": { "en": "Visual engine (1 active at a time)" },
+      "help": { "en": "Only one engine runs at a time; switching releases the previous engine from memory." },
       "options": [
-        { "value": "aura", "label": { "en": "Aura (ambient glow)" } },
-        { "value": "clean", "label": { "en": "Clean (pure black)" } }
+        { "value": "aura", "label": { "en": "Aura (ambient glow, zero WebGL)" } },
+        { "value": "dots", "label": { "en": "Dots (dot-matrix logo, WebGL 1)" } },
+        { "value": "ink", "label": { "en": "Ink (live fluid swirl, WebGL 2)" } },
+        { "value": "capsule", "label": { "en": "Capsule (glass pill, 2D WebP)" } },
+        { "value": "clean", "label": { "en": "Off (pure OLED black)" } }
       ],
       "default": "aura"
+    },
+    {
+      "key": "hdIcons",
+      "type": "toggle",
+      "label": { "en": "HD app icon overrides" },
+      "help": { "en": "Use bundled crisp vector icons for popular TV & streaming apps (JioHotstar, Stremio, Nuvio, YouTube, Netflix, etc.)." },
+      "default": true
     },
     {
       "key": "clockFormat",
