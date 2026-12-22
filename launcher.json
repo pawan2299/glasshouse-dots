@@ -1,36 +1,44 @@
 {
   "manifest": 1,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "pawan2299",
   "license": "MIT",
-  "accent": "#5ac8fa",
+  "accent": "#64b5f6",
+  "wallpaper": "wallpaper.jpg",
   "main": "index.html",
   "name": {
-    "en": "Aura"
+    "en": "Horizon"
   },
   "description": {
-    "en": "Ultra-lightweight OLED home screen for LG webOS TVs with a single-active effect switcher (Off, Aura, Dots, Ink, Capsule), crisp TV app icons, favourite IPTV cameras directly below apps, and inputs tucked underneath."
+    "en": "Ultra-lightweight Apple tvOS-inspired home screen for LG webOS TVs running Glasshouse. Architectural dusk wallpaper, silky floating glass dock with one-shot blurred refraction (zero runtime backdrop-filter blur), real official app icons, favourite IPTV cameras directly below, and inputs tucked underneath."
   },
   "settings": [
     {
-      "key": "effectMode",
+      "key": "backdropMode",
       "type": "select",
-      "label": { "en": "Visual engine (1 active at a time)" },
-      "help": { "en": "Only one engine runs at a time; switching releases the previous engine from memory." },
+      "label": { "en": "Backdrop" },
+      "help": { "en": "Wallpaper uses wallpaper.jpg (customizable via Glasshouse Launcher wallpaper). Midnight uses a pure dark gradient for lowest RAM." },
       "options": [
-        { "value": "aura", "label": { "en": "Aura (ambient glow, zero WebGL)" } },
-        { "value": "dots", "label": { "en": "Dots (dot-matrix logo, WebGL 1)" } },
-        { "value": "ink", "label": { "en": "Ink (live fluid swirl, WebGL 2)" } },
-        { "value": "capsule", "label": { "en": "Capsule (glass pill, 2D WebP)" } },
-        { "value": "clean", "label": { "en": "Off (pure OLED black)" } }
+        { "value": "wallpaper", "label": { "en": "Architectural Dusk (wallpaper)" } },
+        { "value": "midnight", "label": { "en": "Midnight Gradient (lowest RAM)" } }
       ],
-      "default": "aura"
+      "default": "wallpaper"
+    },
+    {
+      "key": "dockStyle",
+      "type": "select",
+      "label": { "en": "Dock style" },
+      "options": [
+        { "value": "glass", "label": { "en": "Floating Glass Dock" } },
+        { "value": "minimal", "label": { "en": "Borderless Tiles" } }
+      ],
+      "default": "glass"
     },
     {
       "key": "hdIcons",
       "type": "toggle",
-      "label": { "en": "HD app icon overrides" },
-      "help": { "en": "Use bundled crisp vector icons for popular TV & streaming apps (JioHotstar, Stremio, Nuvio, YouTube, Netflix, etc.)." },
+      "label": { "en": "Curated official app icons" },
+      "help": { "en": "Use real official icons in color-matched tiles for popular TV apps, falling back to your TV's own icons." },
       "default": true
     },
     {
@@ -48,14 +56,14 @@
       "key": "showCameras",
       "type": "toggle",
       "label": { "en": "Favourite IPTV row (Cameras)" },
-      "help": { "en": "Show starred IPTV channels in the shelf directly below your apps." },
+      "help": { "en": "Show starred IPTV channels directly below the app dock." },
       "default": true
     },
     {
       "key": "showInputs",
       "type": "toggle",
       "label": { "en": "Inputs & LG Home row" },
-      "help": { "en": "Keep HDMI inputs and LG Home tucked in the bottom shelf." },
+      "help": { "en": "Keep HDMI inputs and LG Home tucked below Cameras." },
       "default": true
     }
   ]

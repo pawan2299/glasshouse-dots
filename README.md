@@ -1,47 +1,67 @@
-# Aura Studio
+# Horizon
 
-An ultra-lightweight OLED home screen for LG webOS TVs running [Glasshouse](https://github.com/rorygallagher2024/glasshouse), built specifically for tight-memory hardware (such as the LG 50UR7500PSC on webOS TV Lite 10.3.2 with ~1222 MB usable RAM).
+Ultra-lightweight, Apple tvOS-inspired home screen launcher for rooted LG webOS TVs running [Glasshouse](https://github.com/rorygallagher2024/glasshouse).
 
-## Single-Active Visual Engine Switcher
+**Live Preview:** https://pawan2299.github.io/glasshouse-dots/
 
-Open the small **Settings Gear (`⚙`)** at the bottom-right corner (click, press `↓` from the bottom shelf, or press `S` / `Info` on the remote) — or change it from **Home → Home customisation → Launcher settings** in Glasshouse.
+> Built specifically for memory-constrained TVs such as the **LG 50UR7500PSC** (`webOS TV Lite 10.3.2`, Chromium 120, `1920x1080p-60`, `1.2 GB` usable RAM). Zero runtime `backdrop-filter: blur()`, zero WebGL, zero `requestAnimationFrame` loops, zero 60s blank idle takeover.
 
-Strictly **one** engine lives in memory/GPU at any time; switching immediately disposes the previous WebGL context (`WEBGL_lose_context`) or unmounts the previous DOM assets:
+![Horizon Home](preview.jpg)
 
-| Mode | Engine | Overhead |
-|---|---|---|
-| **Aura** *(default)* | Dual CSS radial-gradient ambient glow | Zero WebGL, zero `<canvas>`, 0% CPU at rest |
-| **Dots** | WebGL 1 dot-matrix logo ([alharethh/glasshouse-dots](https://github.com/alharethh/glasshouse-dots), MIT) | Starts at 1280×720, auto-scales FPS/res, pauses when covered |
-| **Ink** | WebGL 2 live fluid swirl ([alharethh/glasshouse-ink](https://github.com/alharethh/glasshouse-ink), MIT) | Starts at 800×450 at 30fps alternating steps, auto-scales |
-| **Capsule** | Lazy 2D tinted WebP glass pill ([alharethh/glasshouse-capsule](https://github.com/alharethh/glasshouse-capsule), MIT) | Zero WebGL; loads 232 KB WebPs only while active |
-| **Off** | Pure OLED black | Zero FX, lowest possible RAM |
+## Design Highlights
 
-## Layout (3-Shelf Vertical Navigation)
+- **Floating Liquid Glass Dock (Zero Runtime Blur):** On load, `wallpaper.jpg` is drawn once onto a temporary `240×135` canvas with a soft blur, converted to a tiny JPEG texture, and immediately discarded. That gives authentic frosted-glass refraction matching any wallpaper—including custom wallpapers picked in Glasshouse—with zero per-frame GPU blur overhead.
+- **Pure GPU Motion:** Only `translate3d` and `opacity` transitions. Subtle wallpaper parallax tracks focus horizontally across the dock and shifts vertically between shelves.
+- **Real Official App Icons:** Ships lightweight official logos in `icons/` (96 KB total) matched to their exact tile corner colors (`JioHotstar`, `Stremio`, `Stremio Origin`, `Nuvio TV`, `YouTube AdFree`, `Netflix`, `Glasshouse IPTV`, `Glasshouse`, `Home Assistant Bar`, `Homebrew Channel`, `HotsOff`), with automatic TV-icon and monogram fallbacks.
+- **Clean 3-Shelf Vertical Layout:**
+  1. **Apps Dock** — Straight horizontal row of wide rounded tiles; focused tile lifts with a crisp rim and diagonal glint sweep.
+  2. **Cameras (Favourite IPTV)** — Pulls `Glasshouse.iptv.favourites` directly below the dock (e.g., Tapo cameras via `go2rtc`).
+  3. **Inputs & System** — HDMI inputs (showing a subtle green dot for connected ports) and `LG Home`, automatically filtering out the virtual `Glasshouse Home` (`com.tvweb.homeinput`) self-input.
+- **Clean Clock & Date:** Top-right Outfit typography with no overlapping hint text and no weather clutter.
+- **Compact Settings Popover:** Bottom-right gear icon (or `S` / `Info` key) opens an opaque Control Center-style panel for quick adjustments.
 
-- **Shelf 1 — Apps (Default Home):** Straight horizontal app row with bundled offline HD icons (toggleable) for installed apps (`JioHotstar`, `Stremio`, `Stremio Origin`, `Nuvio TV`, `YouTube AdFree`, `NetFlixWeb`, `Media Player`, `Glasshouse IPTV`, `Glasshouse`, `Home Assistant Bar`, `Homebrew Channel`, `HotsOff`, `Web Browser`, and `Outdoor` shortcuts) plus automatic `Icons` background-removal fallback for any other TV app.
-- **Shelf 2 — Cameras (`↓`):** Favourite IPTV channels from `Glasshouse.iptv.favourites` (e.g., 3 Tapo cameras via `go2rtc`).
-- **Shelf 3 — Inputs & LG Home (`↓` again):** HDMI inputs and the LG Home shortcut neatly tucked underneath.
+## Screenshots
 
-## Controls
+| Cameras Shelf | Inputs & LG Home | Settings Popover |
+| :---: | :---: | :---: |
+| ![Cameras](docs/cams.jpg) | ![Inputs](docs/inputs.jpg) | ![Settings](docs/settings.jpg) |
 
-| Key | Action |
-|---|---|
-| Left / Right | Move along the active row |
-| Down | Next shelf (Apps → Cameras → Inputs → Settings gear) |
-| Up / Back | Previous shelf / close Settings |
-| OK / Enter | Open focused app (`PalmServiceBridge` zero-splash, fallback `Glasshouse.open`), camera (`iptv`), input, or toggle setting |
-| `S` / Info | Toggle the bottom-right Settings popover directly |
-| Home | Close overlays and return to Shelf 1 |
+## Remote & Keyboard Controls
 
-## Glasshouse Compliance
+| Input | Action |
+| :--- | :--- |
+| `←` / `→` | Move across apps, cameras, or inputs |
+| `↓` / `↑` | Switch shelves (`Apps` → `Cameras` → `Inputs` → Settings gear) |
+| `OK` / `Enter` | Launch focused app, camera, or input (or toggle setting) |
+| `Back` / `Esc` | Step up a shelf or close Settings |
+| `S` / `Info` | Open / close Settings popover |
+| Magic Remote Wheel | Scroll horizontally through the app dock |
 
-- Single ES5 `index.html` (no external network requests, no `backdrop-filter: blur()`).
-- Keeps Glasshouse start-page heartbeat intact.
-- Hooks `Glasshouse.onHome`, `Glasshouse.onCovered`, guarded `Glasshouse.onBeat` (`covered` / `saver` / `screenOff`), `Glasshouse.onChanged`, guarded `Glasshouse.onWheel`, and `Glasshouse.storage` (all settings declared in root `launcher.json`).
-- No 60s blank idle/ambient takeover (Glasshouse screensaver handles idle); subtle 2-minute pixel shift for panel care.
+## `launcher.json` Settings
 
-## Credits
+All options are declared in [`launcher.json`](launcher.json) and persisted via `Glasshouse.storage`:
 
-- Outfit font: [Outfit](https://github.com/Outfitio/Outfit-Fonts) (SIL Open Font Licence 1.1).
-- Dots, Ink, Capsule engines & `Icons` extractor: [alharethh](https://github.com/alharethh) (MIT).
-- Official app icons (stored under `icons/`, 96 KB total, toggleable with fallback to the TV's own icons): [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Netflix, Stremio, YouTube), [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse) (Glasshouse, Glasshouse IPTV, Home Assistant Bar), [webosbrew/webos-homebrew-channel](https://github.com/webosbrew/webos-homebrew-channel), [NuvioMedia/NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart), [stremio-origin/webos](https://github.com/stremio-origin/webos), [Shantil-K/hotsoff](https://github.com/Shantil-K/hotsoff), and Wikimedia Commons (JioHotstar).
+- **Backdrop:** `Architectural Dusk (wallpaper)` (`wallpaper.jpg`, customizable via Glasshouse *Home → Home customisation → Launcher wallpaper*) or `Midnight Gradient (lowest RAM)`
+- **Dock style:** `Floating Glass Dock` or `Borderless Tiles`
+- **Curated official app icons:** Toggle official color-matched tiles vs. TV icons
+- **Clock format:** `Automatic (TV locale)`, `12-hour`, or `24-hour`
+- **Favourite IPTV row (Cameras):** Show / hide shelf 2
+- **Inputs & LG Home row:** Show / hide shelf 3
+
+## Glasshouse Compatibility
+
+- Pure ES5 JavaScript (no build step required)
+- Preserves Glasshouse start-page heartbeat and handles `onCovered`, `onBeat` (`covered` / `saver` / `screenOff`), `onHome`, `onChanged`, and guarded `onWheel`
+- Keys app tiles by `id + title` so shared-ID web apps (`com.webos.app.browser`) never collide
+- Uses `PalmServiceBridge` zero-splash launch (`noSplash: true, spinner: false`) with automatic `Glasshouse.open` fallback
+- Demo mode (`!window.Glasshouse`) uses `localStorage` purely for GitHub Pages previewing; the real TV exclusively uses `Glasshouse.storage`
+
+## Icon & Base Credits
+
+- **Base launcher lineage & monogram fallback:** [alharethh/glasshouse-dots](https://github.com/alharethh/glasshouse-dots)
+- **Glasshouse platform:** [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse)
+- **Official logos:** [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons), Wikimedia Commons (`JioHotstar`), [stremio-origin/webos](https://github.com/stremio-origin/webos), [NuvioMedia/NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart), [webosbrew/webos-homebrew-channel](https://github.com/webosbrew/webos-homebrew-channel), [Shantil-K/hotsoff](https://github.com/Shantil-K/hotsoff), and [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse).
+
+## License
+
+[MIT](LICENSE)
