@@ -1,0 +1,52 @@
+{
+  "manifest": 1,
+  "version": "1.0.0",
+  "author": "pawan2299",
+  "license": "MIT",
+  "accent": "#5ac8fa",
+  "main": "index.html",
+  "name": {
+    "en": "Aura"
+  },
+  "description": {
+    "en": "Ultra-lightweight OLED home screen for LG webOS TVs: crisp straight app row, ambient app-coloured glow, favourite IPTV cameras directly below, and inputs tucked underneath."
+  },
+  "settings": [
+    {
+      "key": "auraStyle",
+      "type": "select",
+      "label": { "en": "Background style" },
+      "help": { "en": "Aura casts a soft ambient glow in the focused app's colour. Clean stays pure black." },
+      "options": [
+        { "value": "aura", "label": { "en": "Aura (ambient glow)" } },
+        { "value": "clean", "label": { "en": "Clean (pure black)" } }
+      ],
+      "default": "aura"
+    },
+    {
+      "key": "clockFormat",
+      "type": "select",
+      "label": { "en": "Clock format" },
+      "options": [
+        { "value": "auto", "label": { "en": "Automatic (TV locale)" } },
+        { "value": "12", "label": { "en": "12-hour" } },
+        { "value": "24", "label": { "en": "24-hour" } }
+      ],
+      "default": "auto"
+    },
+    {
+      "key": "showCameras",
+      "type": "toggle",
+      "label": { "en": "Favourite IPTV row (Cameras)" },
+      "help": { "en": "Show starred IPTV channels in the shelf directly below your apps." },
+      "default": true
+    },
+    {
+      "key": "showInputs",
+      "type": "toggle",
+      "label": { "en": "Inputs & LG Home row" },
+      "help": { "en": "Keep HDMI inputs and LG Home tucked in the bottom shelf." },
+      "default": true
+    }
+  ]
+}

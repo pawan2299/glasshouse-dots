@@ -1,50 +1,39 @@
-# Dots
+# Aura
 
-[![Downloads](https://img.shields.io/github/downloads/alharethh/glasshouse-dots/total?label=downloads&color=2ea043)](https://github.com/alharethh/glasshouse-dots/releases)
+An ultra-lightweight OLED home screen for LG webOS TVs running [Glasshouse](https://github.com/rorygallagher2024/glasshouse), inspired by [Dots](https://github.com/alharethh/glasshouse-dots), [Ink](https://github.com/alharethh/glasshouse-ink), and [Capsule](https://github.com/alharethh/glasshouse-capsule).
 
-A home screen for LG TVs, for [Glasshouse](https://github.com/rorygallagher2024/glasshouse).
+Designed specifically for low-RAM TVs (such as the LG 50UR7500PSC on webOS TV Lite 10.3.2 with ~1222 MB usable RAM): single ES5 HTML file (~116 KB with embedded Outfit font), zero `backdrop-filter: blur()`, zero extra `<canvas>` loops, zero WebGL overhead, and GPU `transform`/`opacity` compositing only.
 
-**[▶ Try it live in your browser](https://alharethh.github.io/glasshouse-dots/)** — the real thing, with example apps. Arrow keys move, Enter opens, Esc goes back.
+## Layout (3-Shelf Vertical Navigation)
 
-| | | |
-|---|---|---|
-| ![Dots on YouTube](docs/still-1.jpg) | ![Dots on Spotify](docs/still-2.jpg) | ![Dots opening Spotify](docs/still-3.jpg) |
-| On YouTube | On Spotify | Opening Spotify |
+- **Shelf 1 — Apps (Default Home):** Crisp straight horizontal app row with auto-stripped logos and an ambient cross-fading aura tinted in the focused app's extracted brand colour.
+- **Shelf 2 — Cameras (`↓`):** Favourite IPTV channels from `Glasshouse.iptv.favourites` (e.g., 3 Tapo cameras via `go2rtc`).
+- **Shelf 3 — Inputs & LG Home (`↓` again):** HDMI inputs and the LG Home shortcut tucked out of sight below Cameras.
 
-Dots draws the logo of whichever app you're on out of thousands of glowing dots. Move to another app and a wave sweeps through and redraws them. Open one and its logo comes forward, with soft ripples, until the app is ready.
+## Controls
 
-It shows the apps on your own TV, in the order you set in Glasshouse, and works out each logo and its colours by itself, so there is nothing to set up. Most app icons are a logo on a coloured square: Dots takes the square away and keeps the logo, in the app's own colour, on black.
-
-## Try it first
-
-[Open it in your browser](https://alharethh.github.io/glasshouse-dots/), or open `index.html` from the repo. It shows well-known streaming apps as an example. Arrow keys move, Enter opens, Esc goes back. On a TV, it shows only the apps that TV has.
-
-## Install
-
-In Glasshouse's dashboard, **Home → Custom → Community launchers**, or upload the release's `dots.zip` under **Home → Custom → Upload a launcher** (this needs **Install app from a URL or file** switched on, on the Apps tab).
-
-## Using it
-
-| | |
+| Key | Action |
 |---|---|
-| Left / Right | move between apps |
-| OK | open |
-| Down | inputs, and LG's own Home |
-| Home | back to the first app |
+| Left / Right | Move along the active row |
+| Down | Next shelf (Apps → Cameras → Inputs) |
+| Up / Back | Previous shelf |
+| OK / Enter | Open focused app (`PalmServiceBridge` zero-splash, fallback `Glasshouse.open`), camera stream (`iptv`), or input |
+| Home | Close overlays and return to Shelf 1 |
 
-Left alone for a minute, the apps fade away and the dots drift slowly, which is kind to OLED screens. The clock moves a few pixels every two minutes for the same reason.
+## Glasshouse Settings (`launcher.json`)
 
-## What it uses
+- **Background style:** `Aura (ambient glow)` / `Clean (pure black)`
+- **Clock format:** `Automatic (TV locale)` / `12-hour` / `24-hour`
+- **Favourite IPTV row (Cameras):** On / Off
+- **Inputs & LG Home row:** On / Off
 
-- **Glasshouse's `window.Glasshouse` calls**, for the apps, inputs and opening them.
-- **The TV's own app launcher (`PalmServiceBridge`)**, only to open an app without LG's loading screen, so the logo stays on screen until the app is ready. Where the TV refuses, it opens the app through Glasshouse instead.
-- **WebGL**, to draw the dots. A TV without it gets the clock and the logos on black. Where the TV can't keep up, it lowers its frame rate and then its resolution.
+## Compliance
 
-Nothing is downloaded and nothing is sent anywhere: it is one HTML file, with its font inside. ES5 throughout, for the older TVs' browsers.
-
-Made on an LG C1 (webOS 6).
+- Single-page ES5 JavaScript (keeps Glasshouse start-page heartbeat intact).
+- Hooks `Glasshouse.onHome`, `Glasshouse.onCovered`, guarded `Glasshouse.onBeat` (`covered` / `saver` / `screenOff`), `Glasshouse.onChanged`, guarded `Glasshouse.onWheel`, and `Glasshouse.storage`.
+- No 60s blank idle/ambient takeover (Glasshouse screensaver handles idle); subtle 2-minute pixel shift for OLED/panel care.
 
 ## Credits
 
-- Font: [Outfit](https://github.com/Outfitio/Outfit-Fonts), SIL Open Font Licence 1.1.
-- Example logos, shown only in a computer's browser: [Simple Icons](https://simpleicons.org) (CC0) and Wikimedia Commons (public domain). App names and logos are trademarks of their owners, who have no part in Dots.
+- Outfit font: [Outfit](https://github.com/Outfitio/Outfit-Fonts) (SIL Open Font Licence 1.1).
+- Icon background-removal & colour extractor and demo SVG logos: [alharethh/glasshouse-dots](https://github.com/alharethh/glasshouse-dots) (Simple Icons CC0 & Wikimedia Commons public domain).
