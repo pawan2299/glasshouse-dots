@@ -44,4 +44,4 @@ Strictly **one** engine lives in memory/GPU at any time; switching immediately d
 
 - Outfit font: [Outfit](https://github.com/Outfitio/Outfit-Fonts) (SIL Open Font Licence 1.1).
 - Dots, Ink, Capsule engines & `Icons` extractor: [alharethh](https://github.com/alharethh) (MIT).
-- Bundled vector marks: [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Netflix, Stremio, YouTube, Home Assistant) + custom minimal vector icons.
+- Official app icons (stored under `icons/`, 96 KB total, toggleable with fallback to the TV's own icons): [homarr-labs/dashboard-icons](https://github.com/homarr-labs/dashboard-icons) (Netflix, Stremio, YouTube), [rorygallagher2024/glasshouse](https://github.com/rorygallagher2024/glasshouse) (Glasshouse, Glasshouse IPTV, Home Assistant Bar), [webosbrew/webos-homebrew-channel](https://github.com/webosbrew/webos-homebrew-channel), [NuvioMedia/NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart), [stremio-origin/webos](https://github.com/stremio-origin/webos), [Shantil-K/hotsoff](https://github.com/Shantil-K/hotsoff), and Wikimedia Commons (JioHotstar).
